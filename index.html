@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kai | Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Poppins:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-color: #fff0f5; /* Lavender blush */
+            --primary-pink: #ffb6c1;
+            --accent-pink: #ff69b4;
+            --sea-blue: #8fd3f4; /* Soft sea blue */
+            --text-dark: #4a4e69;
+            --glass-bg: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Cute Animated Background Elements */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            background: linear-gradient(to bottom right, #fff0f5, #ffe4e1);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.6;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+
+        .blob-1 { width: 400px; height: 400px; background: var(--primary-pink); top: -10%; left: -10%; }
+        .blob-2 { width: 300px; height: 300px; background: var(--sea-blue); bottom: -10%; right: -5%; animation-delay: -5s; }
+
+        /* Typography */
+        h1, h2 {
+            font-family: 'Caveat', cursive;
+            color: var(--accent-pink);
+        }
+
+        h1 { font-size: 4.5rem; margin-bottom: 10px; line-height: 1; }
+        h2 { font-size: 3rem; margin-bottom: 15px; }
+        p { font-size: 1.1rem; line-height: 1.8; margin-bottom: 20px; color: #5a5c73; }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 240, 245, 0.8);
+        }
+
+        .logo {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-pink);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-pink);
+        }
+
+        /* Layout */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 10vw;
+            position: relative;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1200px;
+            gap: 50px;
+        }
+
+        /* Reverse layout for alternating sections */
+        .reverse {
+            flex-direction: row-reverse;
+        }
+
+        /* Glass Text Cards */
+        .text-content {
+            flex: 1;
+            background: var(--glass-bg);
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 8px 32px 0 rgba(255, 182, 193, 0.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .text-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--primary-pink);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        /* Image Styling */
+        .image-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 1s ease-out;
+        }
+
+        .image-container.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .aesthetic-img {
+            width: 100%;
+            max-width: 450px;
+            height: 550px;
+            object-fit: cover;
+            /* Organic aesthetic blob shapes */
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.4);
+            border: 8px solid white;
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        /* Sea waves for the last section */
+        .sea-wave {
+            color: var(--sea-blue);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .container, .container.reverse {
+                flex-direction: column;
+                text-align: center;
+            }
+            .text-content {
+                padding: 30px;
+            }
+            .aesthetic-img {
+                height: 400px;
+            }
+            .nav-links {
+                display: none; /* simple mobile view */
+            }
+            h1 { font-size: 3.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Decoration -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#home" class="logo">Kai.</a>
+        <div class="nav-links">
+            <a href="#home">Welcome</a>
+            <a href="#about">About</a>
+            <a href="#vibes">Vibes</a>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: Welcome -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="text-content reveal">
+                <span class="tag">Portfolio</span>
+                <h1>Hi, I'm Kai</h1>
+                <p>Welcome to my little corner of the internet. I'm a 25-year-old exploring the beautiful balance between structured days and boundless dreams. Life is beautiful, and I'm here for the journey.</p>
+            </div>
+            <div class="image-container reveal">
+                <!-- PHOTO 1 GOES HERE -->
+                <img src="kai1.jpg" alt="Kai Photo 1" class="aesthetic-img" id="photo1">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: About (Reverse Layout) -->
+    <section id="about" class="hero-section">
+        <div class="container reverse">
+            <div class="text-content reveal">
+                <span class="tag" style="background: #ff8caba1;">The Professional</span>
+                <h2>Banking & Loyalty</h2>
+                <p>By day, I navigate the fast-paced world of banking. But beyond the numbers, I value genuine connections. I pride myself on being fiercely loyal to the people I love, bringing dedication and warmth to everything I do.</p>
+            </div>
+            <div class="image-container reveal">
+                <!-- PHOTO 2 GOES HERE -->
+                <img src="kai2.jpg" alt="Kai Photo 2" class="aesthetic-img" id="photo2">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Vibes / Sea -->
+    <section id="vibes" class="hero-section">
+        <div class="container">
+            <div class="text-content reveal" style="background: rgba(240, 252, 255, 0.7); box-shadow: 0 8px 32px 0 rgba(143, 211, 244, 0.3);">
+                <span class="tag" style="background: var(--sea-blue);">Free Spirit</span>
+                <h2 class="sea-wave">Ocean Bound</h2>
+                <p>With an open mind and a heart drawn to the sea, I crave freedom. The ocean represents endless possibilities to me. Whether it's the gentle crash of waves or a vast horizon, I am always seeking the beauty in letting go.</p>
+            </div>
+            <div class="image-container reveal">
+                <!-- PHOTO 3 GOES HERE -->
+                <img src="kai3.jpg" alt="Kai Photo 3" class="aesthetic-img" id="photo3">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll reveal animations
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 100;
+
+            revealElements.forEach((el) => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+
+        // Trigger once on load
+        window.addEventListener('load', revealOnScroll);
+        // Trigger on scroll
+        window.addEventListener('scroll', revealOnScroll);
+    </script>
+</body>
+</html>
